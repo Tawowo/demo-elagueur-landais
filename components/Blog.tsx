@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import { ARTICLES } from "@/lib/data";
@@ -40,7 +41,7 @@ export default function Blog() {
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="group overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-xl"
             >
-              <a href={`#blog`} aria-label={article.titre} className="block">
+              <Link href={`/blog/${article.slug}`} aria-label={article.titre} className="block">
                 <div className="relative h-48 overflow-hidden">
                   <Image
                     src={article.image}
@@ -75,9 +76,25 @@ export default function Blog() {
                     />
                   </span>
                 </div>
-              </a>
+              </Link>
             </motion.article>
           ))}
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="mt-12 text-center"
+        >
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-foret px-6 py-3 font-title text-sm font-bold text-foret transition-colors hover:bg-foret hover:text-white"
+          >
+            Voir tous les articles
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </motion.div>
       </div>
     </section>
