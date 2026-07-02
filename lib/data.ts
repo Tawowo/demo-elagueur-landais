@@ -196,5 +196,5 @@ export const NAV_LINKS = [
   { label: "Accueil", href: "#accueil" },
   { label: "Services", href: "#services" },
   { label: "Réalisations", href: "#realisations" },
-  { label: "Blog", href: "#blog" },
+  { label: "Blog", href: "/blog" },
 ];

@@ -1,7 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin, TreePine } from "lucide-react";
 import { CONTACT, NAV_LINKS } from "@/lib/data";
+import { sectionHref } from "@/lib/nav";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const linkHref = (href: string) =>
+    href.startsWith("#") ? sectionHref(href as `#${string}`, isHome) : href;
+
   return (
     <footer className="bg-foret-fonce py-14 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -26,13 +35,13 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-white/80 hover:text-securite">
+                  <a href={linkHref(l.href)} className="text-white/80 hover:text-securite">
                     {l.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#devis" className="text-white/80 hover:text-securite">
+                <a href={linkHref("#devis")} className="text-white/80 hover:text-securite">
                   Devis gratuit
                 </a>
               </li>

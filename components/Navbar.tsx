@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, TreePine } from "lucide-react";
 import { NAV_LINKS } from "@/lib/data";
+import { sectionHref } from "@/lib/nav";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const linkHref = (href: string) =>
+    href.startsWith("#") ? sectionHref(href as `#${string}`, isHome) : href;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -27,7 +33,7 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <a
-          href="#accueil"
+          href={linkHref("#accueil")}
           className={`flex items-center gap-2 font-title text-lg font-extrabold tracking-tight transition-colors ${
             scrolled ? "text-foret" : "text-white"
           }`}
@@ -45,7 +51,7 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={linkHref(link.href)}
               className={`text-sm font-medium transition-colors hover:text-securite ${
                 scrolled ? "text-anthracite" : "text-white"
               }`}
@@ -54,7 +60,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="#devis"
+            href={linkHref("#devis")}
             className="rounded-full bg-securite px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-securite-fonce"
           >
             Devis gratuit
@@ -87,7 +93,7 @@ export default function Navbar() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={linkHref(link.href)}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-3 text-base font-medium text-anthracite hover:bg-vert-clair"
                 >
@@ -95,7 +101,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="#devis"
+                href={linkHref("#devis")}
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-full bg-securite px-5 py-3 text-center text-base font-semibold text-white"
               >
